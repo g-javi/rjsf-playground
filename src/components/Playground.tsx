@@ -2,7 +2,7 @@ import { type ComponentType, type FormEvent, useCallback, useEffect, useRef, use
 import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import { type FormProps, type IChangeEvent, withTheme } from '@rjsf/core';
-import type { ErrorSchema, RJSFSchema, RJSFValidationError, UiSchema, ValidatorType } from '@rjsf/utils';
+import { getWidget, type ErrorSchema, type RJSFSchema, type RJSFValidationError, type UiSchema, type ValidatorType } from '@rjsf/utils';
 import { isFunction } from 'lodash';
 
 import { samples } from '../samples';
@@ -16,24 +16,43 @@ import Editors from './Editors';
 import SpecialInput from './SpecialInput';
 import type { Sample, UiSchemaForTheme } from '../samples/Sample';
 import base64 from '../utils/base64';
+import { generateWidgets } from '@rjsf/mui';
+import CumstomSelectWidget from './CustomSelect';
 
 export interface PlaygroundProps {
   themes: { [themeName: string]: ThemesType };
   validators: { [validatorName: string]: ValidatorType };
 }
 
+console.log(generateWidgets())
+
+const CustomSelectComponent = (props) => {
+  // console.log(props)
+
+  (window as any).props = props;
+  return (
+    <select>
+      {/* {props.value.map((item, index) => (
+        <option key={index} id='custom-select'>
+          {item}
+        </option>
+      ))} */}
+    </select>
+  );
+};
+
 export default function Playground({ themes, validators }: PlaygroundProps) {
   const [loaded, setLoaded] = useState(false);
-  const [schema, setSchema] = useState<RJSFSchema>(samples.Simple.schema as RJSFSchema);
-  const [uiSchema, setUiSchema] = useState<UiSchema>(samples.Simple.uiSchema as UiSchema);
+  const [schema, setSchema] = useState<RJSFSchema>(samples.Large.schema as RJSFSchema);
+  const [uiSchema, setUiSchema] = useState<UiSchema>(samples.Large.uiSchema as UiSchema);
   // Store the generator inside of an object, otherwise react treats it as an initializer function
   const [uiSchemaGenerator, setUiSchemaGenerator] = useState<{ generator: UiSchemaForTheme } | undefined>(undefined);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [formData, setFormData] = useState<any>(samples.Simple.formData);
+  const [formData, setFormData] = useState<any>(samples.Large.formData);
   const [extraErrors, setExtraErrors] = useState<ErrorSchema | undefined>();
   const [shareURL, setShareURL] = useState<string | null>(null);
   const [theme, setTheme] = useState<string>('default');
-  const [sampleName, setSampleName] = useState<string>('Simple');
+  const [sampleName, setSampleName] = useState<string>('Large');
   const [subtheme, setSubtheme] = useState<string | null>(null);
   const [stylesheet, setStylesheet] = useState<string | null>(null);
   const [validator, setValidator] = useState<string>('AJV8');
@@ -228,6 +247,10 @@ export default function Playground({ themes, validators }: PlaygroundProps) {
                 schema={schema}
                 uiSchema={uiSchema}
                 formData={formData}
+                widgets={{
+                  ...generateWidgets(),
+                  CustomSelect: CumstomSelectWidget,
+                }}
                 fields={{
                   ...otherFormProps.fields,
                   geo: GeoPosition,

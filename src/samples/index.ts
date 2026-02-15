@@ -41,6 +41,7 @@ import optionalDataControls from './optionalDataControls';
 export type { Sample };
 
 const _samples: Record<string, Sample> = {
+  Large: large,
   Blank: { schema: {}, uiSchema: {}, formData: {} },
   Simple: simple,
   'UI Options': options,
@@ -53,7 +54,6 @@ const _samples: Record<string, Sample> = {
   Custom: custom,
   Errors: errors,
   Examples: examples,
-  Large: large,
   'Date & time': date,
   Validation: validation,
   Files: files,

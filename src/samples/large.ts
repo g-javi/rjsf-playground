@@ -20,7 +20,10 @@ const large: Sample = {
         type: 'string',
         title: 'Some string',
       },
-      choice1: { $ref: '#/definitions/largeEnum' },
+      choice1: {
+        type: 'string',
+        title: 'custom select',
+      },
       choice2: { $ref: '#/definitions/largeEnum' },
       choice3: { $ref: '#/definitions/largeEnum' },
       choice4: { $ref: '#/definitions/largeEnum' },
@@ -35,6 +38,15 @@ const large: Sample = {
   uiSchema: {
     choice1: {
       'ui:placeholder': 'Choose one',
+      'ui:widget': 'CustomSelect',
+      'ui:options': {
+        'url': '/test.json',
+        'labelAttribute': 'itemName',
+        'valueAttribute': 'itemName',
+        'additionalProps': {
+
+        }
+      }
     },
   },
   formData: {},
